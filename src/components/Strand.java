@@ -1,19 +1,25 @@
 package components;
 
 import components.nucleotide.Nucleotide;
+import core.Media;
+import org.newdawn.slick.Color;
+import org.newdawn.slick.Graphics;
 
+import java.util.Iterator;
 import java.util.List;
 import java.util.ArrayList;
 
-public class Strand {
+public class Strand implements Iterable<Nucleotide> {
     private List<Nucleotide> nucleotides;
+    private boolean forward;
 
-    public Strand() {
+    public Strand(boolean forward) {
         nucleotides = new ArrayList<>();
+        this.forward = forward;
     }
 
-    public Strand(String nucleotideString) {
-        this();
+    public Strand(String nucleotideString, boolean forward) {
+        this(forward);
         try {
             for (int i = 0; i < nucleotideString.length(); i++) {
                 nucleotides.add(new Nucleotide(nucleotideString.substring(i, i + 1)));
@@ -23,6 +29,64 @@ public class Strand {
             System.err.println(nucleotideString + " is not a valid nucleotide string");
             iae.printStackTrace();
             nucleotides.clear();
+        }
+    }
+
+    public void drawAsText(float x, float y, Graphics g) {
+        g.setColor(Color.white);
+        g.setFont(Media.fontMono32);
+        if (forward) {
+            g.drawString("5'", x, y);
+        }
+        else {
+            g.drawString("3'", x, y);
+        }
+        x += Media.fontMono32.getWidth("n'"); // Font is monospaced so this is okay
+
+        for (Nucleotide n : nucleotides) {
+            n.drawAsText(x, y, g);
+            x += Media.fontMono32.getWidth("n"); // Font is monospaced so this is okay
+        }
+
+        g.setColor(Color.white);
+        if (forward) {
+            g.drawString("3'", x, y);
+        }
+        else {
+            g.drawString("5'", x, y);
+        }
+    }
+
+    public Strand getComplement() {
+        Strand complement = new Strand(!forward);
+        for (Nucleotide n : nucleotides) {
+            complement.nucleotides.add(n.getComplement());
+        }
+        return complement;
+    }
+
+    @Override
+    public Iterator<Nucleotide> iterator() {
+        return new StrandIterator();
+    }
+
+    private class StrandIterator implements Iterator<Nucleotide> {
+        private int i;
+
+        private StrandIterator() {
+            i = 0;
+        }
+
+        @Override
+        public Nucleotide next() {
+            Nucleotide n = nucleotides.get(i);
+            i++;
+            return n;
+        }
+
+        @Override
+        public boolean hasNext() {
+            return i < nucleotides.size();
         }
     }
 }

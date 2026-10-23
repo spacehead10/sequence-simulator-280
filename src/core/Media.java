@@ -4,8 +4,12 @@ import org.newdawn.slick.Color;
 import org.newdawn.slick.Graphics;
 import org.newdawn.slick.TrueTypeFont;
 
+import java.awt.*;
+
 public class Media {
-    //fonts here
+    public static final TrueTypeFont font16 = new TrueTypeFont(new Font("Trebuchet MS", Font.PLAIN, 16), false);
+    public static final TrueTypeFont font32 = new TrueTypeFont(new Font("Trebuchet MS", Font.PLAIN, 32), false);
+    public static final TrueTypeFont fontMono32 = new TrueTypeFont(new Font("Consolas", Font.PLAIN, 32), false);
 
     //images here
 

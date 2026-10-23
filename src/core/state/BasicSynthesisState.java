@@ -1,10 +1,9 @@
 package core.state;
 
+import components.Strand;
+import components.nucleotide.Nucleotide;
 import core.Media;
-import org.newdawn.slick.GameContainer;
-import org.newdawn.slick.Graphics;
-import org.newdawn.slick.Input;
-import org.newdawn.slick.SlickException;
+import org.newdawn.slick.*;
 import org.newdawn.slick.state.BasicGameState;
 import org.newdawn.slick.state.StateBasedGame;
 
@@ -21,16 +20,29 @@ public class BasicSynthesisState extends BasicGameState {
 
     private StateBasedGame sbg;
 
-    //fields
+    private Strand sense;
+    private Strand antisense;
 
     public void init(GameContainer gc, StateBasedGame sbg) throws SlickException {
         this.sbg = sbg;
+        sense = new Strand("ACGTGGGAGTACAAAAGCGCCTTTTCAAGCTCAGGAAGATGTTAGCTTACGTCTGAAGACAACT", true);
+        antisense = sense.getComplement();
     }
 
     public void update(GameContainer gc, StateBasedGame sbg, int delta) throws SlickException {
     }
 
     public void render(GameContainer gc, StateBasedGame sbg, Graphics g) throws SlickException {
+        g.setColor(Color.white);
+        g.setFont(Media.font32);
+        g.drawString("Sense strand: ", 50, 50);
+        // Use "Antisense strand: " width so that the strands are x-aligned
+        sense.drawAsText(50 + Media.font32.getWidth("Antisense strand: "), 50, g);
+
+        g.setColor(Color.white);
+        g.setFont(Media.font32);
+        g.drawString("Antisense strand: ", 50, 50 + Media.fontMono32.getHeight());
+        antisense.drawAsText(50 + Media.font32.getWidth("Antisense strand: "), 50 + Media.fontMono32.getHeight(), g);
     }
 
     public void enter(GameContainer gc, StateBasedGame sbg) throws SlickException {
