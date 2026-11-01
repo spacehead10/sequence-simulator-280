@@ -57,6 +57,28 @@ public class Strand implements Iterable<Nucleotide> {
         }
     }
 
+    public void add(Nucleotide nucleotide) {
+        if (forward) {
+            nucleotides.add(nucleotide); // 3' end is at the tail of the list
+        }
+        else {
+            nucleotides.addFirst(nucleotide); // 3' end is at the head of the list
+        }
+    }
+
+    public Nucleotide get(int pos) {
+        if (pos < 0 || pos >= nucleotides.size()) {
+            throw new IndexOutOfBoundsException("Position " + pos + " is out of bounds for strand of length "
+                    + nucleotides.size());
+        }
+
+        return nucleotides.get(pos);
+    }
+
+    public int length() {
+        return nucleotides.size();
+    }
+
     public Strand getComplement() {
         Strand complement = new Strand(!forward);
         for (Nucleotide n : nucleotides) {
