@@ -9,7 +9,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.ArrayList;
 
-public class Strand implements Iterable<Nucleotide> {
+public class Strand {
     private List<Nucleotide> nucleotides;
     private boolean forward;
 
@@ -88,27 +88,27 @@ public class Strand implements Iterable<Nucleotide> {
     }
 
     @Override
-    public Iterator<Nucleotide> iterator() {
-        return new StrandIterator();
-    }
+    public String toString() {
+        String result;
 
-    private class StrandIterator implements Iterator<Nucleotide> {
-        private int i;
-
-        private StrandIterator() {
-            i = 0;
+        if (forward) {
+            result = "5'";
+        }
+        else {
+            result = "3'";
         }
 
-        @Override
-        public Nucleotide next() {
-            Nucleotide n = nucleotides.get(i);
-            i++;
-            return n;
+        for (Nucleotide n : nucleotides) {
+            result += n.getBase();
         }
 
-        @Override
-        public boolean hasNext() {
-            return i < nucleotides.size();
+        if (forward) {
+            result += "3'";
         }
+        else {
+            result += "5'";
+        }
+
+        return result;
     }
 }

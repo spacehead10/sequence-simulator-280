@@ -2,10 +2,13 @@ package core.state;
 
 import components.Strand;
 import components.nucleotide.Nucleotide;
+import core.Main;
 import core.Media;
 import org.newdawn.slick.*;
 import org.newdawn.slick.state.BasicGameState;
 import org.newdawn.slick.state.StateBasedGame;
+
+import java.util.NoSuchElementException;
 
 import static core.Main.getScreenWidth;
 import static core.Main.getScreenHeight;
@@ -180,8 +183,8 @@ public class BasicSynthesisState extends BasicGameState {
         if (animTimer == 0) {
             g.setColor(Color.white);
             String text;
-            if (stage.ordinal() == DemoStage.values.length - 1) {
-                text = "End of basic synthesis demo.";
+            if (!stage.hasNext()) {
+                text = "End of basic synthesis demo. Press [Enter] to go to Sanger sequencing demo.";
             }
             else {
                 text = "Press [Enter] to continue.";
@@ -192,9 +195,14 @@ public class BasicSynthesisState extends BasicGameState {
     }
 
     private void nextStage() {
-        if (animTimer == 0 && stage != DemoStage.SYNTHESIS) {
-            stage = stage.next();
-            animTimer = stage.timer;
+        if (animTimer == 0) {
+            if (stage.hasNext()) {
+                stage = stage.next();
+                animTimer = stage.timer;
+            }
+            else {
+                sbg.enterState(Main.SANGER_ID);
+            }
         }
     }
 
@@ -213,12 +221,16 @@ public class BasicSynthesisState extends BasicGameState {
         }
 
         private DemoStage next() {
-            if (ordinal() == values.length - 1) {
-                return this;
-            }
-            else {
+            try {
                 return values[ordinal() + 1];
             }
+            catch (ArrayIndexOutOfBoundsException e) {
+                throw new NoSuchElementException();
+            }
+        }
+
+        private boolean hasNext() {
+            return ordinal() < values.length - 1;
         }
     }
 }

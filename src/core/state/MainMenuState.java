@@ -33,7 +33,7 @@ public class MainMenuState extends BasicGameState {
 
     public void update(GameContainer gc, StateBasedGame sbg, int delta) throws SlickException {
         // TODO: Remove this once basic synthesis is no longer the focus of development
-        sbg.enterState(Main.BASIC_SYNTHESIS_STATE);
+        sbg.enterState(Main.BASIC_SYNTHESIS_ID);
     }
 
     public void render(GameContainer gc, StateBasedGame sbg, Graphics g) throws SlickException {
